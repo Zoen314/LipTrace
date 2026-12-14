@@ -1,0 +1,72 @@
+{
+  "zh_units.txt": {
+    "bytes": 39105,
+    "sha256": "635e12ebb5f7dcd60637a4f3c329cd543f1e0e34aa4a6d62ba87185c3666aae0",
+    "url": "https://raw.githubusercontent.com/liu12366262626/CNVSRC2025/e5c4454016ba4eef9e586e77dd58e8981bb5c3e1/VSR/datamodule/char_units.txt"
+  },
+  "mean_face.npy": {
+    "bytes": 1168,
+    "sha256": "dbf68b2044171e1160716df7c53e8bbfaa0ee8c61fb41171d04cb6092bb81422",
+    "url": "https://raw.githubusercontent.com/liu12366262626/CNVSRC2025/e5c4454016ba4eef9e586e77dd58e8981bb5c3e1/VSR/preparation/20words_mean_face.npy"
+  },
+  "cnv25.pth": {
+    "bytes": 1137500697,
+    "sha256": "577cd9558eea111683a406bc25d69c7161cdb79534c2273fc0d0f044c356231c",
+    "url": "https://huggingface.co/ReflectionL/CNVSRC2025Baseline/resolve/b16f238d0df860da7e3b9834f959780b1d388f44/model_avg_cncvs_2_3_cnvsrc.pth"
+  },
+  "en.pth": {
+    "bytes": 1001908942,
+    "sha256": "e740cef369abeabd0ba2c18e37a0661342e1d94d432d6caa77755a11821d8fe3",
+    "url": "https://huggingface.co/Amanvir/LRS3_V_WER19.1/resolve/main/model.pth"
+  },
+  "en.json": {
+    "bytes": 78452,
+    "sha256": "97f0f20cfebadaf51f7cdb9e7a26835fa0fbd6a956701434e899a4f9934d979c",
+    "url": "https://huggingface.co/eschmechel/auto-avsr-lrs3-vsr-int8-onnx/resolve/9359b251b8d9b8e2d63bada99013bb92eee3b087/tokens.json"
+  },
+  "yunet.onnx": {
+    "bytes": 229738,
+    "sha256": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+    "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/47534e27c9851bb1128ccc0102f1145e27f23f98/models/face_detection_yunet/face_detection_yunet_2026may.onnx"
+  },
+  "landmarks.onnx": {
+    "bytes": 4920995,
+    "sha256": "f38c3321ceffbc9e95103480ad38cc3f52e7e1bde2bcee7cd9355d0b9138ac0c",
+    "url": "https://huggingface.co/naklitechie/face-landmarks-onnx/resolve/main/face_landmarks.onnx"
+  },
+  "cmlr_encoder_ctc.onnx": {
+    "bytes": 2206484,
+    "sha256": "e765f19cb9ce0ccd411ac3c042d7146aebe9657d6cb59439fed4de321f8fc1fb",
+    "url": "https://media.githubusercontent.com/media/Dantian777/Lip_Reader/8079996b40e19dda81c548c16fae7176462fd4d7/cmlr_encoder_ctc.onnx"
+  },
+  "cmlr_encoder_ctc.onnx.data": {
+    "bytes": 185678848,
+    "sha256": "d1059fe51fe981645e1ceeb9381d25dd92eb55d1ec830354c657ad591d6ba333",
+    "url": "https://media.githubusercontent.com/media/Dantian777/Lip_Reader/8079996b40e19dda81c548c16fae7176462fd4d7/cmlr_encoder_ctc.onnx.data"
+  },
+  "zh.json": {
+    "bytes": 23549,
+    "sha256": "cc74a647ba6e5a991bdac193e6fe6536e2f99b77232677969ba4c2fb7f19aa99",
+    "url": "https://raw.githubusercontent.com/Dantian777/Lip_Reader/8079996b40e19dda81c548c16fae7176462fd4d7/android_app/app/src/main/assets/vocab.json"
+  },
+  "prior.bin": {
+    "bytes": 420921295,
+    "sha256": "5478b950f53650c82f7f7e91010787c870813a76adeabe23c8571b01af1379b4",
+    "url": "https://huggingface.co/uer/gpt2-chinese-cluecorpussmall/resolve/main/pytorch_model.bin"
+  },
+  "prior_vocab.txt": {
+    "bytes": 109540,
+    "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "url": "https://huggingface.co/uer/gpt2-chinese-cluecorpussmall/resolve/main/vocab.txt"
+  },
+  "word_freq.txt": {
+    "bytes": 5071852,
+    "sha256": "7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12a8",
+    "url": "https://raw.githubusercontent.com/fxsjy/jieba/master/jieba/dict.txt"
+  },
+  "Qwen3-4B-Instruct-2507-Q5_K_M.gguf": {
+    "bytes": 2889514080,
+    "sha256": "5bde5e9d883622acb02bf77fe7dcbc56a8b9a9ad4be78a72ca23a532658b4ecb",
+    "url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q5_K_M.gguf"
+  }
+}

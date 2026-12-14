@@ -1,0 +1,26 @@
+{
+  "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-vulkan-x64.zip",
+  "bytes": 38599391,
+  "sha256": "7eb25d19b6279242eadcd6bca45a1ffb2660b7de7fe074014ae6e2dc739c511f",
+  "files": {
+    "cpu/ggml-cpu-alderlake.dll": "7ef39a22a0afd0fe531dd4c6110071953ed998d3fe418dea71b9df116f30a0b2",
+    "cpu/ggml-cpu-cannonlake.dll": "15d6747836c5a9efec9b44c0c1490168ba4b84435742113d29d1d9bbf025078d",
+    "cpu/ggml-cpu-cascadelake.dll": "c07a54dd7ab4b7e6c153d0b1b7b7e12e313fc5c58d6ba025b75f3331b5df1351",
+    "cpu/ggml-cpu-cooperlake.dll": "a4782c6c7084a870caa0045f0003e4979faf3dac4997f0bfb83d6887a8f15725",
+    "cpu/ggml-cpu-haswell.dll": "db1acde936203c8ab302ec6d1447eb6563bef85fe85bcb54c3962e962b8b3f48",
+    "cpu/ggml-cpu-icelake.dll": "29c39694f37e38a8722f4e9ccd3ebd5e914050ca6f882e2fb5e517fb6505d02c",
+    "cpu/ggml-cpu-ivybridge.dll": "61bd1b00b6e21ee4b455ca69050869d4e7ea981beafed1905bef3c10fb1e4016",
+    "cpu/ggml-cpu-piledriver.dll": "bd1d4efe1f27aec228465384efdc703cf6f4256be362c9710bf2e084de0e5832",
+    "cpu/ggml-cpu-sandybridge.dll": "12954e62ccc62a928b0d09877fa2376c0a45cfed1efbd79beaaf3a865c687783",
+    "cpu/ggml-cpu-sapphirerapids.dll": "7899b35b868773201bf3bab6cc3f14213e63fe38c00d0000a6c9b4bc7d383ced",
+    "cpu/ggml-cpu-skylakex.dll": "1dcfedb4e2890e0951da82019014d974a4f519482cc8b81acf23949bcda6ae2a",
+    "cpu/ggml-cpu-sse42.dll": "6f5af0fe89ab331889f13ff89a42edc254fe7ac5f9d06d26b9a53c205bc87549",
+    "cpu/ggml-cpu-x64.dll": "781d113b75a4c09ae71fbca659fd34122b4eb350ca5df6cc257f007f80c3a9ee",
+    "cpu/ggml-cpu-zen4.dll": "cbbb082f2d19b914915f63805909d16861f3669eaec2f9e322900bd60ae37b05",
+    "ggml-base.dll": "1197154fccbceb288ef002e27b5901b034c9c3cb2ce488e125ba26599aae6636",
+    "ggml-vulkan.dll": "398af643eab9cb68af95963c3f35852cd36f1a2f78ab6f05f9f0055029ded7cd",
+    "ggml.dll": "8d9e6adfdc1487c62e729402cf6f4647f2a6adf323f7fd96aaf77ff3a2b2112e",
+    "libomp.dll": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40",
+    "llama.dll": "cb05b45b711db2a108badc576c64f27252e4ad8d570c5f83487c6728f3a18a8d"
+  }
+}

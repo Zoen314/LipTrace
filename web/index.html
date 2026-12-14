@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>唇迹 · 本地唇语识别</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap brandrow">
+      <div class="brand"><img src="icon.svg" width="40" height="40" alt=""><strong>唇迹</strong><span>LipTrace</span></div>
+      <div class="topright">
+        <span class="local" title="视频、音频和嘴部画面均不上传"><i data-icon="shield"></i><span>视频留在本机</span></span>
+        <button id="help" class="link"><i data-icon="help"></i>使用说明</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="titlebar">
+      <h1>唇语识别</h1>
+      <div id="sourceActions" hidden>
+        <button id="replace" class="soft"><i data-icon="upload"></i>更换视频</button>
+        <button id="linkAgain" class="soft" aria-haspopup="dialog"><i data-icon="chain"></i>粘贴链接</button>
+        <button id="cameraAgain" class="soft"><i data-icon="camera"></i>摄像头录制</button>
+      </div>
+    </div>
+    <div class="desk">
+      <section class="media" aria-label="视频与识别设置">
+        <div id="player" class="player">
+          <div id="landing" class="landing">
+            <canvas id="lipArt" aria-hidden="true"></canvas>
+            <p class="dropTitle">拖入视频，或选择输入方式</p>
+            <div class="uploadActions">
+              <button class="primary" id="openFile"><i data-icon="upload"></i>导入视频</button>
+              <button class="glass" id="openLink" aria-haspopup="dialog"><i data-icon="chain"></i>粘贴链接</button>
+              <button class="glass" id="openCamera"><i data-icon="camera"></i>摄像头录制</button>
+            </div>
+            <span class="formats">B 站链接、视频直链 · 本机文件最大 512 MB</span>
+          </div>
+          <input type="file" id="file" accept="video/*,.mov,.mkv,.avi,.webm,.mp4,.m4v" hidden>
+          <video id="video" muted playsinline preload="auto" disablepictureinpicture hidden></video>
+          <div id="focusLayer" hidden><div id="focusBox" hidden></div></div>
+          <div id="focusHint" hidden>拖出方框，圈住要识别的整张脸</div>
+          <div id="videoBadge" hidden><i data-icon="muted"></i><span id="previewLabel">静音预览</span></div>
+          <div class="cameraPanel" hidden id="cameraPanel">
+            <div class="guide"></div><div class="camTips" id="camTips">正对镜头，保持整张脸清晰可见</div>
+            <div class="cameraControls">
+              <button class="glass" id="exitCamera">取消</button>
+              <button id="record" class="record"><span></span><b>开始录制</b></button>
+              <output id="timer">00:00 / 01:00</output>
+            </div>
+          </div>
+          <div id="pending" hidden><span class="spinner"></span><span id="pendingText"></span><button id="abortLoad" class="glass">取消</button></div>
+          <div id="dropMask" hidden><i data-icon="upload"></i>松开以导入视频</div>
+          <div id="caption" hidden></div>
+          <div id="controls" class="controls" hidden>
+            <div class="seekline">
+              <canvas id="wave"></canvas>
+              <input type="range" id="seek" min="0" max="1" step="0.001" value="0" aria-label="播放位置">
+            </div>
+            <div class="controlrow">
+              <button id="play" title="播放或暂停（空格）" aria-label="播放"><i data-icon="play"></i></button>
+              <span id="clock" class="time">00:00 / 00:00</span>
+              <span class="push"></span>
+              <button id="speed" title="播放速度">1×</button>
+              <button id="subtitles" title="显示或隐藏字幕" aria-label="显示或隐藏字幕" aria-pressed="true" disabled><i data-icon="cc"></i></button>
+              <button id="fullscreen" title="全屏" aria-label="全屏"><i data-icon="expand"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="below" id="samples">
+          <span>试用样片</span>
+          <button class="sample" id="sampleZh"><i data-icon="circlePlay"></i>普通话祝福 <small>00:07</small></button>
+          <button class="sample" id="sampleEn"><i data-icon="circlePlay"></i>英语演讲 <small>00:09</small></button>
+        </div>
+        <div class="below clipline" id="clipline" hidden>
+          <span class="filelabel" id="filename"></span>
+          <button class="link" id="saveRecording" hidden><i data-icon="save"></i>保存录像</button>
+          <button class="link" id="shortlist" aria-haspopup="dialog" hidden><i data-icon="list"></i><span>短句比对</span></button>
+          <button class="link" id="mark" aria-pressed="false"><i data-icon="focus"></i><span>框选人物</span></button>
+          <button class="link" id="trim" aria-expanded="false"><i data-icon="cut"></i>截取片段</button>
+          <button class="icon" id="clear" title="清空视频" aria-label="清空视频"><i data-icon="close"></i></button>
+        </div>
+        <div class="rangeEdit" id="rangeEdit" hidden>
+          <label>开始 <input id="from" type="number" min="0" step="0.001" inputmode="decimal" value="0"> 秒</label>
+          <button class="link" id="setFrom">取当前</button>
+          <label>结束 <input id="to" type="number" min="0" step="0.001" inputmode="decimal"> 秒</label>
+          <button class="link" id="setTo">取当前</button>
+          <button class="link" id="allTime">重置</button>
+          <button class="link" id="relink" hidden aria-haspopup="dialog"><i data-icon="chain"></i>另选时段</button>
+        </div>
+        <div class="settings">
+          <div class="modeArea">
+            <div class="modes" role="group" aria-label="说话语言与场景">
+              <button data-mode="zh" aria-pressed="true">普通话</button>
+              <button data-mode="news" aria-pressed="false">新闻播报</button>
+              <button data-mode="en" aria-pressed="false">English</button>
+            </div>
+            <div class="modeDetail">
+              <p id="modeNote">适合普通话对话、自拍或演讲。</p>
+              <label class="proofOption" title="先校对，再显示草稿。关闭后只在本机识别，切换对下次识别生效。">
+                <input id="correct" type="checkbox" role="switch" checked>大模型纠错
+              </label>
+            </div>
+          </div>
+          <button id="run" class="primary" disabled><i data-icon="scan"></i><span>开始识别</span></button>
+          <div class="modelStrip">
+            <button id="modelSettings" aria-haspopup="dialog" aria-controls="proofDialog" title="纠错设置">
+              <i id="modelIcon" data-icon="cloud"></i><span id="modelLabel">DeepSeek V4.1 Flash</span>
+              <span id="keyBadge">设置</span><i data-icon="down"></i>
+            </button>
+            <select id="readingStyle" aria-label="DeepSeek 还原方式" title="语义还原会结合上下文推断，保守校对只做小改动">
+              <option value="meaning">语义还原</option>
+              <option value="literal">保守校对</option>
+            </select>
+            <span id="transferNote">发送字幕和候选 · 按量计费</span>
+            <div id="topicBar" hidden>
+              <label for="topic">场景提示</label>
+              <input type="text" id="topic" maxlength="160" autocomplete="off" spellcheck="false"
+                placeholder="选填，例如在车站讨论改签" aria-describedby="topicHint">
+              <span id="topicHint">随字幕发送给 DeepSeek</span>
+            </div>
+          </div>
+        </div>
+        <div class="error" role="alert" id="error" hidden><i data-icon="alert"></i><span></span><button class="icon" id="closeError" aria-label="关闭提示"><i data-icon="close"></i></button></div>
+      </section>
+      <section class="transcript" aria-label="识别结果">
+        <div class="panelHead">
+          <h2>字幕草稿</h2>
+          <div class="textActions">
+            <button class="link" id="copy" disabled><i data-icon="copy"></i>复制</button>
+            <button class="soft" id="export" aria-haspopup="true" aria-expanded="false" disabled><i data-icon="save"></i>导出<i data-icon="down"></i></button>
+            <div id="menu" hidden>
+              <button id="txt"><span>纯文本</span><small>.txt</small></button>
+              <button id="srt"><span>时间轴字幕</span><small>.srt</small></button>
+              <button id="proofTxt" hidden title="包含识别原文、纠错稿以及当前编辑的字幕"><span>纠错对照</span><small>.txt</small></button>
+            </div>
+          </div>
+        </div>
+        <div id="blank">
+          <div class="paper" aria-hidden="true">
+            <svg viewBox="0 0 126 104" fill="none">
+              <path d="M18 21H89a8 8 0 0 1 8 8V73a8 8 0 0 1-8 8H42L26 94V81H18a8 8 0 0 1-8-8V29a8 8 0 0 1 8-8Z" fill="#e9effb"/>
+              <rect x="24" y="10" width="88" height="62" rx="9" fill="#fff" stroke="#b6c8ed" stroke-width="1.7"/>
+              <path d="M38 27h34m-34 11h59M38 49h12m6 0h25M38 60h36" stroke="#b6c8ed" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M38 27h13M38 38h24" stroke="#6185e3" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="m78 79 2-11 27-27c4-4 13 5 9 9L89 77Z" fill="#4774e9" stroke="white" stroke-width="2.7" stroke-linejoin="round"/>
+              <path d="m104 45 8 8" stroke="#f1f5ff" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 id="blankTitle">等待导入视频</h3>
+          <p id="blankHint">识别后可按时间回放、修改文字，<br>再导出 TXT 或 SRT 字幕。</p>
+        </div>
+        <div id="working" hidden role="status" aria-live="polite">
+          <i data-icon="scan"></i>
+          <h3 id="phase">正在准备</h3>
+          <div class="bar"><span id="bar"></span></div>
+          <span id="percent">0%</span>
+          <button id="abort" class="soft">取消识别</button>
+        </div>
+        <div id="report" hidden>
+          <div id="summary"></div>
+          <div id="correctionStatus" hidden></div>
+          <div id="warnings" hidden></div>
+          <div id="rows"></div>
+        </div>
+        <div class="panelFoot">
+          <i data-icon="info"></i>
+          <p>口型相似时可能误判。语境推测供参考，请核对原片。</p>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      <span><i data-icon="muted"></i>只分析画面，不使用音轨或麦克风。</span>
+      <span>请使用本人或已获同意的视频。</span>
+    </div>
+  </main>
+  <dialog id="linkDialog" aria-labelledby="linkTitle">
+    <div class="dialoghead">
+      <h2 id="linkTitle">从链接导入视频</h2>
+      <button class="icon" id="closeLink" aria-label="关闭链接窗口"><i data-icon="close"></i></button>
+    </div>
+    <p id="linkHelp">粘贴 B 站分享文案、b23.tv 短链、BV 号或公开视频直链。</p>
+    <form id="linkForm" autocomplete="off">
+      <div class="addressField">
+        <i data-icon="chain"></i>
+        <input type="text" id="videoLink" aria-label="视频链接" aria-describedby="linkHelp linkError"
+          placeholder="https://www.bilibili.com/video/…" maxlength="8192" inputmode="url"
+          autocapitalize="off" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="clipBounds">
+        <label>开始<input id="linkFrom" placeholder="链接时间或 00:00" autocomplete="off" maxlength="14" aria-describedby="boundsHelp"></label>
+        <span class="timeRail" aria-hidden="true"></span>
+        <label>结束<input id="linkTo" placeholder="最多 5 分钟" autocomplete="off" maxlength="14" aria-describedby="boundsHelp"></label>
+      </div>
+      <p id="boundsHelp">时间选填，按原视频填写，如 01:30 或 90 秒。</p>
+      <div class="linkNote" id="linkNote"><i data-icon="shield"></i><span>仅访问公开视频，无需登录。载入预览不会调用 DeepSeek。</span></div>
+      <div id="linkProgress" hidden>
+        <div><span role="status" id="linkPhase"></span><output id="linkBytes"></output></div>
+        <progress id="linkMeter" aria-label="视频载入进度"></progress>
+      </div>
+      <p id="linkError" role="alert" hidden></p>
+      <div class="dialogBtns">
+        <button type="button" class="soft" id="cancelLink">取消</button>
+        <button type="submit" class="primary" id="loadLink">载入预览</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="proofDialog" aria-labelledby="proofTitle">
+    <div class="dialoghead">
+      <h2 id="proofTitle">纠错设置</h2>
+      <button class="icon" id="closeProof" aria-label="关闭纠错设置"><i data-icon="close"></i></button>
+    </div>
+    <div class="modes providers" role="group" aria-label="纠错模型">
+      <button data-provider="deepseek" aria-pressed="true"><i data-icon="cloud"></i>DeepSeek V4.1 Flash</button>
+      <button data-provider="local" aria-pressed="false"><i data-icon="chip"></i>本地 Qwen</button>
+    </div>
+    <div id="cloudSettings">
+      <p class="proofPolicy">视频留在本机。开始识别后，DeepSeek 会收到识别文字、口型候选和你选填的场景提示，按用量计费。默认结合上下文还原大意，可在主界面切换为保守校对。</p>
+      <div class="keyHead">
+        <label for="apiKey">API 密钥</label>
+        <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">获取密钥 ↗</a>
+      </div>
+      <div class="keyEntry">
+        <input type="password" id="apiKey" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="keyState" placeholder="粘贴 DeepSeek API 密钥">
+        <button class="soft" id="verifyKey" title="只查询官方模型列表，不会生成字幕">检查连接</button>
+      </div>
+      <div class="keyInfo">
+        <span id="keyState">密钥尚未配置</span>
+        <button class="link" id="forgetKey" hidden>移除密钥</button>
+      </div>
+      <label class="saveKey"><input id="rememberKey" type="checkbox">用 Windows 加密保存新输入的密钥</label>
+      <div class="budgetArea">
+        <div class="keyHead">
+          <h3>本机累计预算</h3>
+          <button class="link" id="editBudget" aria-expanded="false">修改上限</button>
+        </div>
+        <div id="budgetSummary" aria-live="polite"></div>
+        <progress id="budgetBar" aria-label="已用及预留预算" max="1" value="0"></progress>
+        <div class="keyEntry" id="limitEditor" hidden>
+          <label for="budgetLimit">上限（元）</label>
+          <input id="budgetLimit" type="number" inputmode="decimal" min="0" max="10000" step="0.01">
+          <button id="saveLimit" class="soft">保存上限</button>
+        </div>
+        <p>按高峰价估算，发出请求前先预留。取消或超时也可能计费。<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" target="_blank" rel="noopener noreferrer">官方价格 ↗</a></p>
+      </div>
+    </div>
+    <div id="localSettings" hidden>
+      <p>Qwen3 4B 在本机校对，无需联网或密钥。仅在本次打开的窗口中切换，重新启动默认选择 DeepSeek。</p>
+      <p class="notice" id="localState"></p>
+    </div>
+    <p role="status" id="keyMessage" hidden></p>
+    <div class="dialogBtns">
+      <button class="link" id="skipProof">关闭纠错</button>
+      <button class="primary" id="applyProof">应用设置</button>
+    </div>
+  </dialog>
+  <dialog id="guide">
+    <div class="dialoghead"><h2>如何获得更好的识别结果</h2><button id="closeHelp" class="icon" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <ol>
+      <li><strong>先试一段短视频</strong><p>正对镜头说一句完整的话，建议 3–10 秒、每秒 25 帧以上。保持嘴部清晰，避开遮挡、强逆光和快速转头。</p></li>
+      <li><strong>粘贴视频链接</strong><p>在主界面按 Ctrl+V，或点「粘贴链接」。支持 B 站普通视频、b23.tv、BV / av 号和 HTTPS 视频直链。B 站按链接的分 P 和播放时间载入，填写开始时间可覆盖。每次最多识别 5 分钟，导出的字幕沿用原片时间。需要登录、付费或已过期的链接请改用已获授权的本机视频。</p></li>
+      <li><strong>选择对应的语言和场景</strong><p>一般场景先选普通话。正面中文新闻可选新闻播报。说英语请选 English。不同语言请分段处理。</p></li>
+      <li><strong>结合语境还原大意</strong><p>DeepSeek 默认根据前后文补漏、去重和改写。短视频可选填场景提示，换视频后清空。标为「语境推测」的字幕可能与原意有出入。如需少改字，可选「保守校对」。</p></li>
+      <li><strong>在线校对字幕</strong><p>点击 DeepSeek V4.1 Flash 设置密钥和预算。点击「开始识别」才会发送识别文字、候选和选填的场景提示，按量计费。视频和链接不会发给 DeepSeek。链接载入需要联网，本机文件可切换到本地 Qwen 或关闭纠错离线使用。</p></li>
+      <li><strong>对照原文</strong><p>展开「对照原文」可恢复原文或重新采用草稿。逐字回放按原文定位。复制和普通字幕只含当前文字，导出「纠错对照」可保留推测标记。所有设置对下次识别生效。</p></li>
+      <li><strong>框选人物，调整片段</strong><p>多人视频请拖框圈住目标人物的整张脸，并留出边距。取景框位置固定。可按时间裁剪，每次最多识别 5 分钟。摄像头单次最长录制 60 秒。</p></li>
+      <li><strong>已知几种可能说法时</strong><p>普通话模式下可用「短句比对」。截取 10 秒内的一句发言，输入几种可能说法后开始识别。比对只给出相对结果，几句都可能不对。</p></li>
+      <li><strong>对照回放，修改草稿</strong><p>点击时间可重播整段。原始预测支持逐字或逐词回放，位置为估算值。橙色表示不同候选有分歧。可以直接改字或选用其他候选。进度条曲线表示嘴部开合幅度，导出字幕沿用原视频的近似分段时间。</p></li>
+    </ol>
+    <p class="notice">视频只在这台电脑上处理。关闭窗口或清空视频后，未导出的文字和未另存的录像会丢失。模型适用于个人学习和非商业研究，推测文字可能与原话不同。</p>
+  </dialog>
+  <dialog id="phraseDialog" aria-labelledby="phraseTitle">
+    <div class="dialoghead"><h2 id="phraseTitle">短句比对</h2><button class="icon" id="closePhrases" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <p>知道几种可能的说法时，可以把它们和口型单独比对。请截取 10 秒内的一句普通话。</p>
+    <label for="phraseInput">每行一句，填写 2 至 12 句</label>
+    <textarea id="phraseInput" rows="5" maxlength="1200" placeholder="今天下午见&#10;明天上午见" spellcheck="false"></textarea>
+    <p class="fieldHint">每句 2 至 40 个简体汉字，数字请写成汉字。比对只能判断整体相似度，候选太接近时会放弃选择。结果会单独显示。</p>
+    <p id="phraseError" hidden role="alert"></p>
+    <div class="dialogBtns">
+      <button class="link" id="clearPhrases">清空短句</button>
+      <button class="primary" id="usePhrases">应用到下次识别</button>
+    </div>
+  </dialog>
+  <dialog id="confirm">
+    <h2 id="confirmHead">要替换当前视频吗？</h2>
+    <p id="confirmBody">未导出的更改会丢失。</p>
+    <div class="dialogBtns"><button class="soft" id="stay">返回</button><button class="primary" id="proceed">继续</button></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
